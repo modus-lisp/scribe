@@ -1,6 +1,6 @@
 ;;;; cff-demo.lisp — CFF/Type2 outlines (URW serif + sans) through the same
 ;;;; analytic, gamma-correct, subpixel pipeline as glyf.
-;;;;   sbcl --script demo/cff-demo.lisp   ->  /tmp/scribe-cff.png
+;;;;   $LISP --script demo/cff-demo.lisp   ->  /tmp/scribe-cff.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))
   (push (truename (merge-pathnames "../" here)) asdf:*central-registry*)

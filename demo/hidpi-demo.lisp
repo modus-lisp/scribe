@@ -1,7 +1,7 @@
 ;;;; hidpi-demo.lisp — the same body paragraph at 1x vs 2x (Retina) density,
 ;;;; grayscale + stem darkening, no hinting, no subpixel. The 2x block is what a
 ;;;; HiDPI display actually rasterizes for the same logical size.
-;;;;   sbcl --script demo/hidpi-demo.lisp  -> /tmp/scribe-hidpi.png
+;;;;   $LISP --script demo/hidpi-demo.lisp  -> /tmp/scribe-hidpi.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))
   (push (truename (merge-pathnames "../" here)) asdf:*central-registry*)

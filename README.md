@@ -58,15 +58,28 @@ Everything is verified against the reference implementations — and matches the
 
 ## Building
 
+scribe depends on two sibling repositories: [`brotli-pure`](https://github.com/modus-lisp/brotli-pure)
+(a from-scratch Common Lisp Brotli codec, for WOFF2) and [`cram`](https://github.com/modus-lisp/cram)
+(the DEFLATE/zlib inflate, for WOFF1). Check them out beside this one:
+
 ```sh
-git clone --recursive https://github.com/modus-lisp/scribe.git
+for r in scribe brotli-pure cram; do git clone https://github.com/modus-lisp/$r.git; done
 cd scribe
-sh inspect/run-all.sh        # the offline gate suite (no Python needed)
+bin/test        # the offline gate suite (no Python needed), a few seconds
+# scribe: every test passed
 ```
 
-`--recursive` pulls the one dependency, [`brotli-pure`](https://github.com/modus-lisp/brotli-pure)
-(a from-scratch Common Lisp Brotli codec), needed only for WOFF2. WOFF1 and the
-rest use scribe's own from-scratch DEFLATE (`src/deflate.lisp`).
+`bin/test` runs `(asdf:test-system "scribe")`: the sfnt tables, cmap subtables,
+shaping (against HarfBuzz) and WOFF1 gates in `inspect/`, against the vendored oracle
+vectors and corpus fonts. It exits 0 only if every gate passed. It is a Lisp file that
+runs on `$LISP` (default `sbcl`): `LISP=modus bin/test`. It finds the siblings in the
+directory that holds this checkout.
+
+The demos are run by hand, `$LISP --script demo/text-demo.lisp`; they register only
+this checkout with ASDF, so brotli-pure and cram must already be findable (in
+`~/quicklisp/local-projects`, say). The hinting
+tools in `inspect/` (`hint-diff.py` and the other oracles) need Python and FreeType, so
+they are not part of `bin/test`.
 
 ## Design
 

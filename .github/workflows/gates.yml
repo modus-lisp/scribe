@@ -1,13 +1,43 @@
 name: gates
 on: [push, pull_request]
+
+# ONE PLATFORM ON PURPOSE — portable Common Lisp, no FFI, no platform calls.  The
+# repos that genuinely differ per platform say so in their own workflows.
 jobs:
   gates:
     runs-on: ubuntu-latest
+    # A hang is a failure, not a 6-hour run.
+    timeout-minutes: 15
+    # The Lisp every step and every bin/ command runs on.
+    env:
+      LISP: sbcl
     steps:
       - uses: actions/checkout@v4
         with:
+          path: scribe
           submodules: recursive
+
+      # scribe is one repo in a workspace of them, and the suite looks for siblings
+      # beside it.  The list is the TRANSITIVE set — when it goes stale the failure is
+      # "Component X not found", which reads like a broken build rather than a missing
+      # line here.  (The deps/ submodules are not used: bin/test excludes deps/, so the
+      # gate tests the same sibling layout as the workspace.)
+      - name: Sibling checkouts
+        run: |
+          for repo in brotli-pure cram; do
+            git clone --depth 1 -q https://github.com/modus-lisp/$repo.git "$repo"
+          done
+
       - name: Install SBCL
-        run: sudo apt-get update && sudo apt-get install -y sbcl
-      - name: Offline gate suite
-        run: sh inspect/run-all.sh
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sbcl
+
+      # NO QUICKLISP STEP: nothing in the transitive set depends on a third-party
+      # library, so there is nothing to install.  If an .asd gains one, add the step
+      # back as cl-nostr's gates.yml has it (installed with retries) and list the
+      # library there; the failure otherwise is "Component X not found".
+
+      # The offline gate suite: tables, cmap, shaping and WOFF1 against vendored oracle
+      # vectors.  No Python, HarfBuzz or FreeType.
+      - name: Tests
+        working-directory: scribe
+        run: bin/test

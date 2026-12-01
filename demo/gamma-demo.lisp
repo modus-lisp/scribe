@@ -4,7 +4,7 @@
 ;;;; RIGHT way (linear-light blend), plus the classic stripe proof, so you can
 ;;;; see why anti-aliased text must be composited in linear light.
 ;;;;
-;;;;   sbcl --script demo/gamma-demo.lisp   ->  /tmp/scribe-gamma.png
+;;;;   $LISP --script demo/gamma-demo.lisp   ->  /tmp/scribe-gamma.png
 (let ((here (directory-namestring *load-truename*)))
   (load (merge-pathnames "../src/packages.lisp" here))
   (load (merge-pathnames "../src/blend.lisp" here)))

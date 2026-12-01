@@ -33,4 +33,20 @@ gamma-correct linear-light compositing. No FFI, no FreeType, no HarfBuzz."
      (:file "hint")      ; WIP: TrueType bytecode hinting (grid-fit small text)
      (:file "match")     ; DONE: CSS font-family matching over the shipped faces
      (:file "color")      ; DONE: COLR v0 / CPAL colour glyphs (layered vector emoji)
-     (:file "threads")))))  ; WITH-THREAD-STATE: text on a thread that is not main (modus)
+     (:file "threads"))))  ; WITH-THREAD-STATE: text on a thread that is not main (modus)
+  :in-order-to ((test-op (test-op "scribe/test"))))
+
+;;; The offline gate suite: tables, cmap, shaping and WOFF1 against vendored oracle
+;;; vectors (fontTools, HarfBuzz) and the redistributable corpus fonts.  No Python.
+(asdf:defsystem :scribe/test
+  :depends-on (:scribe)
+  :serial t
+  :components ((:module "inspect"
+                :serial t
+                :components ((:file "table-test")   ; per-table fields vs fontTools' ttx
+                             (:file "cmap-test")    ; cmap subtables vs the oracle's mappings
+                             (:file "shape-test")   ; GSUB/GPOS vs HarfBuzz
+                             (:file "woff-test")    ; WOFF1 round trip (zlib via cram)
+                             (:file "run-all"))))   ; every gate above, counted
+  ;; RUN signals an error on a failure: test-op ignores what PERFORM returns.
+  :perform (test-op (o c) (uiop:symbol-call :scribe.gates :run)))

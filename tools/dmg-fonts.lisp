@@ -9,7 +9,7 @@
 ;;;; Pipeline:  DMG (UDIF) -> reconstruct HFS+ image -> find xar! .pkg
 ;;;;            -> zlib TOC -> Payload (gzip) -> gunzip -> cpio -> carve sfnt
 ;;;;
-;;;; Usage:  sbcl --script dmg-fonts.lisp <DMG-path> <output-dir>
+;;;; Usage:  $LISP --script dmg-fonts.lisp <DMG-path> <output-dir>
 ;;;;
 ;;;; All multi-byte integers in the on-disk structures are BIG-ENDIAN unless a
 ;;;; reader is explicitly named *-le.

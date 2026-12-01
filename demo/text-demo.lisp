@@ -1,7 +1,7 @@
 ;;;; text-demo.lisp — scribe's first real text: DejaVu glyphs rendered with the
 ;;;; analytic rasterizer, gamma-correct linear-light compositing, and subpixel
 ;;;; (fractional-pen) positioning.  Compare to weft's 7x13 bitmap.
-;;;;   sbcl --script demo/text-demo.lisp   ->  /tmp/scribe-text.png
+;;;;   $LISP --script demo/text-demo.lisp   ->  /tmp/scribe-text.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))
   (push (truename (merge-pathnames "../" here)) asdf:*central-registry*)

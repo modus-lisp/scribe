@@ -4,12 +4,14 @@
 ;;;; the vendored ground truth inspect/vectors/tables/<font>.tsv (from
 ;;;; ttx-oracle.py). Non-vacuous: zero fields checked => FAIL.
 ;;;;
-;;;;   sbcl ... --eval '(asdf:load-system "scribe")' \
+;;;;   $LISP ... --eval '(asdf:load-system "scribe")' \
 ;;;;       --load inspect/table-test.lisp --eval '(scribe.test:run "head")'
 (defpackage #:scribe.test (:use #:cl) (:export #:run))
 (in-package #:scribe.test)
 
-(defparameter *here* (directory-namestring (or *load-truename* *load-pathname*)))
+;; The system's inspect/ directory, not *LOAD-TRUENAME*: compiled by ASDF, this file is
+;; loaded from a fasl in the cache, far from the vectors and the corpus.
+(defparameter *here* (namestring (asdf:system-relative-pathname "scribe" "inspect/")))
 
 (defun read-font (path)
   (with-open-file (s path :element-type '(unsigned-byte 8))

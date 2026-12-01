@@ -1,6 +1,6 @@
 ;;;; var-demo.lisp — variable fonts: New York swept across its design space
 ;;;; (wght 400..1000, opsz 12..256), fvar+avar+gvar validated against fontTools.
-;;;;   sbcl --script demo/var-demo.lisp  -> /tmp/scribe-var.png
+;;;;   $LISP --script demo/var-demo.lisp  -> /tmp/scribe-var.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))
   (push (truename (merge-pathnames "../" here)) asdf:*central-registry*)

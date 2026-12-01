@@ -27,7 +27,7 @@ grep '^STATE' ft.txt
 
 ## Capture weft's matching trace (same format)
 ```
-WEFT_HINT_TRACE=1 sbcl --load inspect/hint-weftdump.lisp <font> <ppem> "<char>" 2>weft.txt
+WEFT_HINT_TRACE=1 $LISP --load inspect/hint-weftdump.lisp <font> <ppem> "<char>" 2>weft.txt
 ```
 weft's `run-program` emits the identical `STATE` format when `*hint-trace*` is set.
 Diff the two: the first `STATE` line that differs is the divergent instruction.

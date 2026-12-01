@@ -1,8 +1,8 @@
 ;;;; hint-weftdump — dump weft's HINTED glyph points (F26.6) for a diff against
 ;;;; the FreeType oracle (inspect/hint-oracle.py).  Also dumps the post-prep CVT
 ;;;; with mode "cvt".  Usage:
-;;;;   sbcl --load inspect/hint-weftdump.lisp <font.ttf> <ppem> <chars>
-;;;;   sbcl --load inspect/hint-weftdump.lisp <font.ttf> <ppem> cvt
+;;;;   $LISP --load inspect/hint-weftdump.lisp <font.ttf> <ppem> <chars>
+;;;;   $LISP --load inspect/hint-weftdump.lisp <font.ttf> <ppem> cvt
 (asdf:load-system :scribe)
 (in-package :scribe)
 (destructuring-bind (font-path ppem-s arg) (last sb-ext:*posix-argv* 3)

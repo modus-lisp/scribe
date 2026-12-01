@@ -1,7 +1,7 @@
 # Verifications
 
 Every layer is gated against a reference implementation. References are used in
-the test harness only (`inspect/`), never in scribe. Run `sh inspect/run-all.sh`
+the test harness only (`inspect/`), never in scribe. Run `bin/test`
 for the offline suite (no Python needed — it diffs vendored oracle vectors).
 
 | Layer | Reference | Result |

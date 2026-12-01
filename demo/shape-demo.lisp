@@ -1,5 +1,5 @@
 ;;;; shape-demo.lisp — the shaping win: raw advances vs GPOS kerning + GSUB
-;;;; ligatures (matched to HarfBuzz). sbcl --script demo/shape-demo.lisp
+;;;; ligatures (matched to HarfBuzz). $LISP --script demo/shape-demo.lisp
 ;;;;   -> /tmp/scribe-shape.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))

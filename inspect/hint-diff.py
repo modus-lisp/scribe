@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """hint-diff — diff weft's hinted points against FreeType's, per glyph.
 Usage: hint-diff.py <font.ttf> <ppem> <chars>"""
-import sys, json, subprocess
+import os, sys, json, subprocess
 font, ppem, chars = sys.argv[1], sys.argv[2], sys.argv[3]
 w = {}
-for line in subprocess.run(["sbcl","--non-interactive","--load","inspect/hint-weftdump.lisp",font,ppem,chars],
+for line in subprocess.run([os.environ.get("LISP", "sbcl"),"--non-interactive","--load","inspect/hint-weftdump.lisp",font,ppem,chars],
                            capture_output=True, text=True).stdout.splitlines():
     if line.startswith("PTS "):
         p = line[4:].split(); ch = p[0]

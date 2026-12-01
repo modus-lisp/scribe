@@ -3,7 +3,9 @@
 ;;;;       --eval '(scribe.stest:run-all)'
 (defpackage #:scribe.stest (:use #:cl) (:export #:run-all #:run-features))
 (in-package #:scribe.stest)
-(defparameter *here* (directory-namestring (or *load-truename* *load-pathname*)))
+;; The system's inspect/ directory, not *LOAD-TRUENAME*: compiled by ASDF, this file is
+;; loaded from a fasl in the cache, far from the vectors and the corpus.
+(defparameter *here* (namestring (asdf:system-relative-pathname "scribe" "inspect/")))
 
 (defun read-font (stem)
   (let ((p (or (probe-file (merge-pathnames (format nil "corpus/~a.ttf" stem) *here*))

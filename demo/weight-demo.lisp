@@ -1,6 +1,6 @@
 ;;;; weight-demo.lisp — stem darkening (CoreGraphics/Safari-style) vs linear, and
 ;;;; a HiDPI (2x) strip — the smooth, un-hinted, properly-weighted target.
-;;;;   sbcl --script demo/weight-demo.lisp  -> /tmp/scribe-weight.png
+;;;;   $LISP --script demo/weight-demo.lisp  -> /tmp/scribe-weight.png
 (require :asdf)
 (let ((here (directory-namestring *load-truename*)))
   (push (truename (merge-pathnames "../" here)) asdf:*central-registry*)
